@@ -34,6 +34,7 @@
       page: document.body.dataset.page || location.pathname,
       section: section?.id || section?.dataset.screenLabel || 'global',
       ...(link.dataset.service ? { service: link.dataset.service } : {}),
+      ...(link.dataset.placement ? { placement: link.dataset.placement } : {}),
       ...campaignContext()
     };
   };
@@ -102,7 +103,7 @@
       const link = event.target.closest('a'); if (!link) return;
       const href = link.getAttribute('href') || '';
       const context = linkContext(link);
-      if (href.startsWith('https://wa.me/')) track('whatsapp_click', { ...context, placement: link.dataset.placement || context.section });
+      if (href.startsWith('https://wa.me/')) track('whatsapp_click', { ...context, placement: context.placement || context.section });
       if (href.startsWith('mailto:')) track('email_click', context);
       if (link.dataset.cta) track('cta_click', { ...context, cta: link.dataset.cta });
       if (link.dataset.cta === 'diagnostic') track('diagnostic_click', context);

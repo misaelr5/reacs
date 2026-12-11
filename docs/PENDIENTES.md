@@ -22,6 +22,12 @@
 - [ ] Publicar sólo con autorización explícita y verificar rutas, sitemap, políticas y enlaces en producción.
 - [ ] Si se contrata un email corporativo, comprobar recepción antes de reemplazar el Gmail confirmado; el canal de privacidad debe mantenerse según lo acordado.
 
+## Piloto de captación
+
+- Dirigir el tráfico de empresas de servicios a `/desarrollo-web`. Un enlace de campaña puede identificar su origen con `utm_source` y `utm_campaign`. Usar el caso de Más Servicios como ejemplo de actualización por el propio equipo.
+- En GA4 revisar `whatsapp_click` y `email_click` por página, servicio, ubicación del enlace y campaña, cuando haya consentimiento. En Search Console revisar consultas e impresiones de `/desarrollo-web`.
+- En REAC LEADS registrar las conversaciones recibidas, su origen si se conoce, si encajan con el servicio, si se envió propuesta y si cerraron. Comparar semanalmente estas etapas para decidir qué canal o página ajustar.
+
 ## Antecedentes
 
 La documentación anterior del 7 de septiembre de 2026 registraba una integración Resend/Upstash pendiente y el despliegue `dpl_BEMKcRocSXy1zN6Ax4XLLvCUZR1B`. Ese registro es histórico y no acredita la publicación del rediseño actual. La preferencia de contacto directo reemplaza el plan de activar aquel formulario.

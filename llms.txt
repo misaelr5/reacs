@@ -13,7 +13,7 @@
 
 ## Servicios
 
-- [Desarrollo web](https://reacstudio.com/desarrollo-web): Diseño y desarrollo de sitios web institucionales para empresas. Desde Córdoba, Reac Studio trabaja con negocios de Argentina para presentar servicios y recibir consultas.
+- [Desarrollo web](https://reacstudio.com/desarrollo-web): Diseño y desarrollo de sitios web institucionales y autogestionables para empresas de servicios. Reac Studio trabaja desde Córdoba para Argentina y LATAM.
 - [Landing pages](https://reacstudio.com/landing-pages): Landing pages para presentar una oferta y facilitar consultas desde campañas. Reac Studio conecta mensaje, diseño móvil, formularios y medición.
 - [Marketing digital](https://reacstudio.com/marketing-digital): Estrategia, campañas y medición para ordenar tu captación de consultas. Reac Studio conecta marketing digital, web y seguimiento comercial.
 - [Google Ads](https://reacstudio.com/google-ads): Campañas de Google Ads alineadas con búsquedas, anuncios y landing pages. Revisá tu captación de consultas con Reac Studio, en Argentina y LATAM.
