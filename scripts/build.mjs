@@ -2,7 +2,7 @@ import { readFileSync, writeFileSync, mkdirSync, readdirSync, copyFileSync, exis
 import { resolve, dirname, relative, extname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
-import { site } from '../site.config.mjs';
+import { site, whatsappLink } from '../site.config.mjs';
 import { services } from '../content/services.mjs';
 import { articles } from '../content/editorial.mjs';
 import { cases } from '../content/cases.mjs';
@@ -161,17 +161,16 @@ const socialNode = find(home, n => hasClass(n, 'p-dock'));
 const socialLinks = `<div class="social-links page-footer-social">${all(socialNode, n => n.tagName === 'a').map(link => `<a class="social-link" href="${e(attr(link,'href'))}" target="_blank" rel="noopener noreferrer" aria-label="${e(textContent(link).trim())} de Reac Studio">${serializeOuter(find(link,n=>n.tagName==='svg'))}</a>`).join('')}</div>`;
 const footer = `<footer class="page-footer"><a class="page-footer-brand" href="/" aria-label="Reac Studio, ir al inicio"><img src="/uploads/reac-symbol.svg" alt="" width="58" height="58" decoding="async"></a><nav aria-label="Enlaces del sitio"><a href="/servicios">Servicios</a><a href="/proyectos">Proyectos</a><a href="/nosotros">Nosotros</a><a href="/recursos">Recursos</a><a href="/contacto">Contacto</a><a href="/politica-de-privacidad">Privacidad</a></nav><p>Un solo equipo para conectar los canales y procesos de tu negocio. Trabajo remoto para Argentina y LATAM.</p>${socialLinks}</footer>`;
 function cta(service) {
-  const whatsapp = new URL('https://wa.me/' + site.whatsapp);
   if (service) {
-    whatsapp.searchParams.set('text', 'Hola, Reac Studio. Quisiera pedir un presupuesto. El servicio que me interesa es ' + service.name + '.');
-    return `<div class="page-actions"><a class="page-cta" data-service="${e(service.slug)}" data-placement="service_${e(service.slug)}" href="${e(whatsapp.href)}" target="_blank" rel="noopener noreferrer">Pedir presupuesto por WhatsApp <span aria-hidden="true">→</span></a><a class="page-secondary" data-service="${e(service.slug)}" data-cta="project" href="/contacto">Otras formas de contacto</a></div>`;
+    const whatsapp = whatsappLink('Hola, Reac Studio. Quisiera pedir un presupuesto. El servicio que me interesa es ' + service.name + '.');
+    return `<div class="page-actions"><a class="page-cta" data-service="${e(service.slug)}" data-placement="service_${e(service.slug)}" href="${e(whatsapp)}" target="_blank" rel="noopener noreferrer">Pedir presupuesto por WhatsApp <span aria-hidden="true">→</span></a><a class="page-secondary" data-service="${e(service.slug)}" data-cta="project" href="/contacto">Otras formas de contacto</a></div>`;
   }
-  return `<div class="page-actions"><a class="page-cta" data-cta="diagnostic" href="/contacto">Solicitar diagnóstico <span aria-hidden="true">→</span></a><a class="page-secondary" data-placement="service_general" href="${e(whatsapp.href)}" target="_blank" rel="noopener noreferrer">Hablar por WhatsApp</a></div>`;
+  return `<div class="page-actions"><a class="page-cta" data-cta="diagnostic" href="/contacto">Solicitar diagnóstico <span aria-hidden="true">→</span></a><a class="page-secondary" data-placement="service_general" href="${e(whatsappLink())}" target="_blank" rel="noopener noreferrer">Hablar por WhatsApp</a></div>`;
 }
 const faq = pairs => `<section class="page-section"><h2>Preguntas frecuentes</h2>${pairs.map(([q,a])=>`<details class="imp-faq"><summary>${e(q)}</summary><p>${e(a)}</p></details>`).join('')}</section>`;
 const cards = selected => `<div class="page-grid">${selected.map(s=>`<article class="page-card"><h2><a href="/${s.slug}">${e(s.name)}</a></h2><p>${e(s.intro)}</p><a class="text-link" href="/${s.slug}">Explorar ${e(s.name.toLowerCase())} <span aria-hidden="true">→</span></a></article>`).join('')}</div>`;
 function page(meta, content) {
-  return prepare(`<!doctype html><html lang="es-AR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="stylesheet" href="/reac-site.css"><link rel="stylesheet" href="/reac-home.css"><link rel="stylesheet" href="/reac-pages.css"><link rel="stylesheet" href="/premium/tokens.css"><link rel="stylesheet" href="/premium/hero.css"><link rel="stylesheet" href="/premium/navigation.css" blocking="render"><link rel="expect" href="#site-navigation" blocking="render"><link rel="stylesheet" href="/premium/pages.css">${meta.path==='/contacto'?'<link rel="stylesheet" href="/premium/contact.css">':''}${meta.path==='/proyectos'?'<link rel="stylesheet" href="/premium/projects-page.css"><script defer src="/premium/projects-page.js"></script>':''}<script defer src="/site-config.js"></script><script defer src="/reac-site.js"></script><script defer src="/gsap.min.js"></script><script defer blocking="render" src="/reac-ui.js"></script><script defer src="/premium/dock.js"></script></head><body class="content-page" data-page="${e(meta.path.slice(1))}"><a class="skip-link" href="#main-content">Saltar al contenido</a>${nav}<main id="main-content" class="page-shell"><nav class="breadcrumbs" aria-label="Ruta de navegación"><a href="/">Inicio</a><span aria-hidden="true">/</span>${meta.parent ? `<a href="${meta.parent.path}">${meta.parent.name}</a><span aria-hidden="true">/</span>` : ''}<span aria-current="page">${e(meta.label)}</span></nav>${content}</main>${footer}</body></html>`,meta);
+  return prepare(`<!doctype html><html lang="es-AR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="stylesheet" href="/reac-site.css"><link rel="stylesheet" href="/reac-home.css"><link rel="stylesheet" href="/reac-pages.css"><link rel="stylesheet" href="/premium/tokens.css"><link rel="stylesheet" href="/premium/hero.css"><link rel="stylesheet" href="/premium/navigation.css" blocking="render"><link rel="expect" href="#site-navigation" blocking="render"><link rel="stylesheet" href="/premium/pages.css">${meta.path==='/proyectos'?'<link rel="stylesheet" href="/premium/projects-page.css"><script defer src="/premium/projects-page.js"></script>':''}<script defer src="/site-config.js"></script><script defer src="/reac-site.js"></script><script defer src="/gsap.min.js"></script><script defer blocking="render" src="/reac-ui.js"></script><script defer src="/premium/dock.js"></script></head><body class="content-page" data-page="${e(meta.path.slice(1))}"><a class="skip-link" href="#main-content">Saltar al contenido</a>${nav}<main id="main-content" class="page-shell"><nav class="breadcrumbs" aria-label="Ruta de navegación"><a href="/">Inicio</a><span aria-hidden="true">/</span>${meta.parent ? `<a href="${meta.parent.path}">${meta.parent.name}</a><span aria-hidden="true">/</span>` : ''}<span aria-current="page">${e(meta.label)}</span></nav>${content}</main>${footer}</body></html>`,meta);
 }
 const mainMeta = {
   path:'/', title:site.title, description:site.description,
@@ -208,10 +207,21 @@ page({path:'/proyectos',title:'Portfolio: sitios web y seguridad | Reac Studio',
 for(const project of cases)page({path:'/proyectos/'+project.slug,title:project.name+' | Caso de Reac Studio',description:project.summary,label:project.name,parent:{name:'Proyectos',path:'/proyectos'}},caseDetail(project));
 
 
-const contact = find(home,n=>hasClass(n,'ct-panel'));
-const contactHeading=find(contact,n=>n.tagName==='h2');
-if(contactHeading) { contactHeading.childNodes=parseFragment('Contanos qué querés resolver.').childNodes; }
-page({path:'/contacto',title:'Contactá a Reac Studio | Diagnóstico digital',description:'Contanos sobre tu negocio y qué querés mejorar: web, campañas, automatización o sistemas. Contacto directo por WhatsApp y email con Reac Studio.',label:'Contacto',pageType:'ContactPage'},`<header class="page-hero"><p class="eyebrow">Hablemos</p><h1>Contactá a Reac Studio</h1><p class="page-intro">Compartí tu objetivo, qué herramientas usás y dónde encontrás dificultades. Trabajamos de forma remota con negocios de Argentina y LATAM y definimos el alcance según cada necesidad.</p></header><section id="contacto">${serializeOuter(contact)}</section>`);
+const contactWhatsApp = whatsappLink('Hola, Reac Studio. Quiero consultar por mi proyecto. Mi negocio es… y necesito…');
+page({path:'/contacto',title:'Contactá a Reac Studio | Diagnóstico digital',description:'Contanos sobre tu negocio y qué querés mejorar: web, campañas, automatización o sistemas. Contacto directo por WhatsApp y email con Reac Studio.',label:'Contacto',pageType:'ContactPage'},`
+  <header class="page-hero page-hero--commercial" id="contacto">
+    <h1>Hablemos de tu proyecto</h1>
+    <p class="page-intro">Contanos qué hace tu negocio y qué necesitás resolver. Si ya tenés una web, mandanos el enlace.</p>
+    <div class="page-actions">
+      <a class="page-cta ct-direct__channel--primary" data-placement="contact_direct" href="${e(contactWhatsApp)}" target="_blank" rel="noopener noreferrer">Escribir por WhatsApp <span aria-hidden="true">→</span></a>
+      <a class="page-secondary ct-direct__channel" data-placement="contact_direct" href="mailto:${e(site.email)}">Escribir por email</a>
+    </div>
+    <p class="page-hero__note">Atención remota desde Córdoba, Argentina.</p>
+  </header>
+  <section class="page-section prose">
+    <h2>Qué recibís en el diagnóstico gratuito</h2>
+    <p>Revisamos tu punto de partida y te compartimos tres problemas prioritarios, tres acciones recomendadas y un siguiente paso. Si decidís avanzar, te preparamos una propuesta con alcance y presupuesto.</p>
+  </section>`);
 
 const published = articles.filter(article=>article.published===true);
 for(const article of published) {

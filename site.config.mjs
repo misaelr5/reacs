@@ -32,3 +32,9 @@ if (parsed.protocol !== 'https:' || parsed.username || parsed.password || parsed
 }
 site.url = parsed.origin;
 if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(site.email)) throw new Error('PUBLIC_CONTACT_EMAIL must be a valid email address.');
+
+export function whatsappLink(message) {
+  const url = new URL('https://wa.me/' + site.whatsapp);
+  if (message) url.searchParams.set('text', message);
+  return url.href;
+}
