@@ -265,6 +265,8 @@ for(const [i,resource] of resources.entries()) {
 }
 for(const [file,path,title] of [['404.html','/404','Página no encontrada | Reac Studio'],['gracias.html','/gracias','Canales de contacto | Reac Studio'],['politica-de-privacidad.html','/politica-de-privacidad','Política de privacidad | Reac Studio']]) prepare(readFileSync(resolve(root,file),'utf8'),{path,file:'/'+file,title,description:title.split('|')[0].trim()+'. Información de Reac Studio.',label:title.split('|')[0].trim(),noindex:true});
 
+const businessProfileFile = 'openai-business-profile-d47cf5394c470d5ef04423e545330ad31c758839d40f44e879e7f0a6372646fb.html';
+copyFileSync(resolve(root, businessProfileFile), resolve(output, businessProfileFile));
 for(const file of ['reac-site.css','reac-home.css','reac-pages.css','reac-site.js','reac-ui.js','og-image.png','favicon.ico','favicon.svg','icon.png','apple-touch-icon.png'])copyFileSync(resolve(root,file),resolve(output,file));
 for(const file of ['gsap.min.js',...loadingPlugins.map(src=>src.slice(1))])copyFileSync(resolve(root,'node_modules/gsap/dist',file),resolve(output,file));
 // The loader modules are published only as the esbuild bundle below.
