@@ -2,10 +2,10 @@
 export const services = [
   {
     slug: 'desarrollo-web', name: 'Desarrollo web',
-    title: 'Desarrollo web para empresas y profesionales | Reac Studio',
-    description: 'Diseño y desarrollo de sitios web institucionales para empresas. Desde Córdoba, Reac Studio trabaja con negocios de Argentina para presentar servicios y recibir consultas.',
-    h1: 'Desarrollo web para empresas, negocios y profesionales',
-    intro: 'En Reac Studio diseñamos y desarrollamos sitios web para empresas, negocios y profesionales. Explicamos tu oferta, facilitamos el contacto y conectamos la web con tus procesos comerciales. Trabajamos desde Córdoba, Argentina, de forma remota con todo el país y Latinoamérica.',
+    title: 'Desarrollo web para empresas desde Córdoba | Reac Studio',
+    description: 'Diseño y desarrollo de sitios web institucionales y autogestionables para empresas de servicios. Reac Studio trabaja desde Córdoba para Argentina y LATAM.',
+    h1: 'Sitios web para empresas de servicios',
+    intro: 'Mostrá qué hacés, cómo trabajás y cómo pedirte presupuesto. Diseñamos tu web desde Córdoba para Argentina y LATAM.',
     fit: 'Conviene empezar por una web cuando tu negocio depende de redes sociales, cuando cuesta entender qué vendés o cuando recibís visitas que no encuentran cómo consultar. Antes de elegir tecnología, definimos qué necesita hacer la persona que llega al sitio y quién va a mantener el contenido.',
     deliverables: [
       ['Estructura y mensaje', 'Ordenamos servicios, páginas, contenidos y llamadas a la acción según el objetivo comercial. La navegación tiene que ayudar a encontrar una respuesta y un siguiente paso claro.'],
@@ -15,7 +15,9 @@ export const services = [
     decision: 'Una landing se concentra en una oferta y una acción, por ejemplo una consulta desde Google Ads. Una web institucional presenta varios servicios, el equipo y proyectos. Una web autogestionable permite que tu equipo actualice contenido; agrega necesidades de capacitación y mantenimiento. Elegimos según el uso real.',
     process: ['Relevamos objetivo, público, contenido disponible y herramientas actuales.', 'Acordamos alcance, estructura, diseño y responsabilidades sobre textos e imágenes.', 'Desarrollamos, probamos en móvil y verificamos los recorridos de contacto.', 'Coordinamos publicación, accesos y mantenimiento según lo contratado.'],
     evidence: 'En el proyecto Más Servicios, el alcance documentado incluye un sitio WordPress autogestionable, servicios, sucursales, mapas, FAQ, formularios, WhatsApp y capacitación. Podés revisar su ficha y otros trabajos comerciales, personales y académicos.',
-    evidenceLink: '/proyectos#mas-servicios',
+    evidenceLink: '/proyectos/mas-servicios',
+    offerNote: 'Desarrollo desde USD 200. El presupuesto detalla páginas, contenido e integraciones y aclara dominio, hosting y mantenimiento.',
+    proof: '«Puedo actualizar el contenido yo mismo, sin depender de nadie». Nicolás Pinhal, Más Servicios.',
     evidenceLabel: 'Ver el proyecto web autogestionable de Más Servicios',
     faqs: [
       ['¿Cuánto cuesta desarrollar una web?', 'El precio depende de las páginas, el contenido, la gestión interna y las integraciones. El desarrollo web arranca desde USD 200; el presupuesto final requiere definir el alcance. Dominio, hosting, mantenimiento y servicios externos deben quedar detallados en la propuesta.'],
@@ -28,8 +30,8 @@ export const services = [
     slug: 'landing-pages', name: 'Landing pages',
     title: 'Diseño de landing pages para campañas | Reac Studio',
     description: 'Landing pages para presentar una oferta y facilitar consultas desde campañas. Reac Studio conecta mensaje, diseño móvil, formularios y medición.',
-    h1: 'Landing pages para una oferta y un siguiente paso claro',
-    intro: 'Reac Studio diseña y desarrolla landing pages para empresas, negocios y profesionales que necesitan presentar un servicio o una campaña concreta. Organizamos la información para que quien llega entienda la propuesta, evalúe si le sirve y encuentre cómo consultar.',
+    h1: 'Landing pages para campañas',
+    intro: 'Presentá una oferta con una página pensada para que tus visitas sepan qué hacer y cómo consultar.',
     fit: 'Una landing tiene sentido cuando una campaña, un enlace en redes o una acción comercial lleva a una oferta específica. Por ejemplo, un profesional que quiere recibir consultas por un servicio necesita explicar para quién es, qué incluye y cómo empezar. Si tenés varios servicios que requieren información propia, puede convenir un sitio con distintas páginas.',
     deliverables: [
       ['Oferta y contenido', 'Definimos el público, el mensaje de entrada y las preguntas que necesita resolver antes de consultar. Ordenamos alcance, proceso y evidencia disponible; los testimonios, resultados y fotografías deben ser reales y contar con autorización de uso.'],
@@ -53,8 +55,8 @@ export const services = [
     slug: 'marketing-digital', name: 'Marketing digital',
     title: 'Marketing digital para empresas y negocios | Reac Studio',
     description: 'Estrategia, campañas y medición para ordenar tu captación de consultas. Reac Studio conecta marketing digital, web y seguimiento comercial.',
-    h1: 'Marketing digital para empresas y negocios',
-    intro: 'Reac Studio ayuda a empresas, negocios y profesionales a ordenar su estrategia digital: qué ofrecer, a quién, por qué canales y cómo medir las consultas que llegan. Desde Córdoba, Argentina, conectamos marketing, web y seguimiento comercial en un mismo plan de trabajo remoto.',
+    h1: 'Marketing digital para empresas',
+    intro: 'Ordenamos qué ofrecer, en qué canales y cómo medir las consultas que llegan.',
     fit: 'Tiene sentido revisar la estrategia cuando publicás sin un objetivo, usás varios canales sin coordinación o no sabés cuáles generan oportunidades. El primer paso es entender tu oferta, tus márgenes, tu capacidad de atención y cómo decide comprar tu cliente.',
     deliverables: [
       ['Diagnóstico y prioridades', 'Revisamos la presencia digital, los mensajes, los puntos de contacto y los datos disponibles. Priorizamos acciones según su relación con el objetivo y los recursos del negocio.'],
@@ -77,8 +79,8 @@ export const services = [
     slug: 'google-ads', name: 'Google Ads',
     title: 'Gestión de Google Ads para empresas | Reac Studio',
     description: 'Campañas de Google Ads alineadas con búsquedas, anuncios y landing pages. Revisá tu captación de consultas con Reac Studio, en Argentina y LATAM.',
-    h1: 'Gestión de Google Ads para captar búsquedas relevantes',
-    intro: 'En Reac Studio trabajamos las campañas de Google Ads junto con la página de destino y la medición de consultas. El objetivo es que una búsqueda relacionada con tu servicio encuentre un anuncio y una respuesta coherentes.',
+    h1: 'Gestión de Google Ads',
+    intro: 'Conectamos las búsquedas de tus clientes con anuncios, una página de destino y la medición de consultas.',
     fit: 'Google Ads puede ser útil cuando las personas ya buscan una solución como la tuya. Antes de lanzar revisamos oferta, zona de atención, presupuesto, demanda y capacidad para responder. Si todavía no está claro qué vendés o cómo se concreta una consulta, conviene resolver ese recorrido primero.',
     deliverables: [
       ['Búsquedas y estructura', 'Organizamos campañas alrededor de servicios e intenciones distintas. La revisión incluye palabras clave, términos de búsqueda y exclusiones para reducir consultas ajenas al alcance del negocio.'],
@@ -101,8 +103,8 @@ export const services = [
     slug: 'meta-ads', name: 'Meta Ads',
     title: 'Meta Ads: publicidad en Instagram y Facebook | Reac Studio',
     description: 'Estrategia y gestión de Meta Ads para negocios. Conectamos oferta, anuncios de Instagram y Facebook, destino y seguimiento de consultas con Reac Studio.',
-    h1: 'Publicidad en Instagram y Facebook con una oferta clara',
-    intro: 'Reac Studio trabaja campañas de Meta Ads para presentar una oferta, generar interés y facilitar consultas. Conectamos la creatividad del anuncio con el destino elegido y con la capacidad real del negocio para atender los mensajes.',
+    h1: 'Publicidad en Instagram y Facebook',
+    intro: 'Definimos qué mostrar, a quién y cómo seguir las consultas que llegan de tus anuncios.',
     fit: 'Meta Ads puede ayudar cuando necesitás que nuevas personas conozcan tu propuesta, especialmente si podés mostrar el producto, explicar un problema o demostrar cómo funciona un servicio. La oferta, las piezas y el seguimiento importan tanto como la configuración de la campaña.',
     deliverables: [
       ['Oferta y mensajes', 'Definimos qué proponés, para quién y por qué debería interesarle. Ordenamos los materiales disponibles y las variantes de mensaje que vale la pena probar sin inventar testimonios ni resultados.'],
@@ -126,7 +128,7 @@ export const services = [
     title: 'Automatización con IA para empresas | Reac Studio',
     description: 'Automatizá tareas repetitivas con integraciones, reglas e IA cuando aporta valor. Reac Studio define permisos, revisión humana y mantenimiento del proceso.',
     h1: 'Automatización con IA para empresas',
-    intro: 'En Reac Studio analizamos procesos de empresas y negocios y conectamos herramientas para reducir trabajo manual. Usamos inteligencia artificial cuando aporta valor, con límites claros, revisión humana y un recorrido definido para los errores. Trabajamos de forma remota desde Córdoba, Argentina.',
+    intro: 'Conectamos tus herramientas para reducir el trabajo repetitivo y dejar claras las tareas que requieren revisión humana.',
     fit: 'Conviene automatizar una tarea cuando se repite, tiene entradas reconocibles y podés describir qué significa hacerla bien. Si el proceso cambia todos los días o todavía nadie es responsable del resultado, primero hay que ordenarlo. Una regla simple puede resolver mejor el problema que un modelo de IA.',
     deliverables: [
       ['Mapa del proceso', 'Identificamos disparadores, datos, herramientas, responsables y excepciones. Elegimos una primera tarea acotada para comprobar si la automatización ahorra trabajo sin trasladar el problema a otra persona.'],
@@ -149,8 +151,8 @@ export const services = [
     slug: 'sistemas-crm', name: 'Sistemas, CRM e integraciones',
     title: 'Software a medida, sistemas y CRM para empresas | Reac Studio',
     description: 'CRM, sistemas internos e integraciones para ordenar clientes y operaciones. Reac Studio prioriza herramientas existentes y desarrollo a medida cuando hace falta.',
-    h1: 'Sistemas y CRM para ordenar el seguimiento de tu negocio',
-    intro: 'Reac Studio conecta sitios, herramientas y procesos comerciales para que tu equipo pueda trabajar con información organizada. Evaluamos un CRM existente, integraciones o desarrollo a medida según las necesidades reales del negocio.',
+    h1: 'Sistemas y CRM para empresas',
+    intro: 'Organizá prospectos, presupuestos y seguimientos con las herramientas que tu equipo necesita.',
     fit: 'Un CRM empieza a ser útil cuando las consultas se reparten entre mensajes y planillas, se pierde el próximo paso o nadie sabe quién está siguiendo una oportunidad. Antes de construir un sistema, definimos qué información hace falta, quién puede verla y cómo se actualiza.',
     deliverables: [
       ['Proceso comercial y datos', 'Definimos clientes, contactos, oportunidades, estados y responsables. Acordamos qué campos son necesarios, qué datos pueden repetirse y cómo conservar un historial útil sin almacenar información de más.'],
@@ -173,8 +175,12 @@ export const services = [
     slug: 'ciberseguridad', name: 'Ciberseguridad',
     title: 'Ciberseguridad para sitios web y WordPress | Reac Studio',
     description: 'Evaluaciones de seguridad autorizadas, remediación de WordPress comprometido y hardening. Alcance acordado, resultados confidenciales y retesting.',
-    h1: 'Ciberseguridad para sitios web, aplicaciones y WordPress',
-    intro: 'Reac Studio evalúa la seguridad de sitios web, aplicaciones y APIs sobre activos que su responsable autoriza por escrito. Buscamos debilidades antes de que alguien las aproveche, te entregamos un plan claro para corregirlas y, cuando hace falta, intervenimos instalaciones WordPress comprometidas.',
+    h1: 'Ciberseguridad web y WordPress',
+    intro: 'Ayudamos a recuperar sitios WordPress comprometidos y a revisar la seguridad de sitios y aplicaciones con autorización.',
+    contactOptions: [
+      ['wordpress', 'Necesito recuperar mi WordPress', 'Mi sitio WordPress muestra señales de estar comprometido.'],
+      ['revision', 'Quiero revisar la seguridad de mi sitio', 'Quiero coordinar una revisión preventiva de mi sitio o aplicación.']
+    ],
     fit: 'Tiene sentido cuando tu sitio o aplicación maneja datos de clientes, cuando vas a publicar algo nuevo, cuando notás comportamientos extraños o cuando un WordPress fue comprometido. El trabajo empieza por definir qué activos se revisan, quién lo autoriza y en qué ventana de tiempo.',
     deliverables: [
       ['Evaluación autorizada', 'Auditoría, análisis de vulnerabilidades y pentesting web y de APIs sobre el alcance acordado. Trabajamos solo con autorización escrita del responsable de cada activo y dentro de los límites definidos antes de empezar.'],

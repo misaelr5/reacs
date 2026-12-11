@@ -52,12 +52,13 @@
 }
 .content-page .page-actions { gap: 12px; margin-top: 36px; }
 .content-page .page-hero--commercial .page-actions { margin-top: 20px; }
-.content-page .page-hero__note { margin-top: 14px; color: var(--p-silver-hi); font-size: var(--p-fs-small); }
+.content-page .page-actions--choices .page-cta { text-align: center; }
+.content-page .page-hero__note { max-width: 62ch; margin-top: 14px; color: var(--p-silver-hi); font-size: var(--p-fs-small); }
 
 @media (max-width: 600px) {
   .content-page .page-shell:has(.page-hero--commercial) { padding-top: 90px; }
   .content-page .page-shell:has(.page-hero--commercial) > .breadcrumbs { margin-bottom: 20px; }
-  .content-page .page-hero--commercial h1 { font-size: clamp(2rem, 8.8vw, 3rem); margin-block: 12px; }
+  .content-page .page-hero.page-hero--commercial h1 { font-size: clamp(2rem, 8.8vw, 3rem); margin-block: 12px; }
 }
 .content-page .page-cta,
 .content-page .page-secondary {
