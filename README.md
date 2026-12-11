@@ -34,8 +34,8 @@ Abrir http://127.0.0.1:4174. El servidor está limitado a esta computadora. Reco
 - `reac-ui.js`: interacciones; `reac-site.js`: consentimiento, medición y contacto.
 - `scripts/build.mjs`: genera `dist/`, metadata, schema, sitemap y robots con una lista de archivos permitidos. Agrupa el CSS publicado por página con nombre basado en su contenido, conservando el orden original; los archivos fuente permanecen separados. Conserva la preparación de la navegación antes de la captura de View Transitions.
 - `api/contact.ts`: responde 410 al formulario retirado; `lib/contact.ts` conserva la entrega anterior como referencia inactiva.
-- `premium/intro.css` y `premium/intro.js`: introducción breve con el símbolo real, una vez por sesión y sin bloquear interacción; se omite con movimiento reducido. `premium/loader.js` se carga en pantallas desde 761 px con puntero preciso y sin ahorro de datos activo. Añade el dibujo del símbolo con GSAP y solicita el campo OGL de `loader-field.js` mediante importación dinámica. Si el módulo llega tarde o falla, la introducción CSS termina por sí sola. `premium/arrival.js` anima encabezados internos e imágenes diferidas.
-- `premium/contact.css`: contacto directo compartido entre la home y `/contacto`.
+- `premium/intro.css` y `premium/intro.js`: introducción del portfolio en `/proyectos`, una vez por sesión, con puntero preciso y desde 761 px. Se omite con movimiento reducido o ahorro de datos. `premium/loader.js` dibuja el símbolo con GSAP y solicita el campo OGL de `loader-field.js` mediante importación dinámica. Si falla, la introducción CSS termina por sí sola. `premium/arrival.js` anima la entrada del portfolio. La portada y las páginas de servicios y contacto muestran su propuesta desde el primer render.
+- `premium/contact.css`: panel de contacto directo al final de la home. `/contacto` usa los estilos de página y ofrece WhatsApp y email en su encabezado.
 - `vercel.json`: build, rutas y encabezados.
 
 `support.js` y el script Python antiguo son históricos y no intervienen en la publicación. No ejecutar Python para construir esta versión. Los cuatro recursos HTML/PDF conservan sus URLs; los PDF no se regeneraron.
@@ -72,7 +72,7 @@ git diff --check
 
 Navegador y performance requieren servidor en 4174 y Chrome instalado. Playwright viene con la herramienta de accesibilidad. `lint` es comprobación sintáctica y estructural propia, no ESLint. TypeScript comprueba backend y pruebas TS. Las pruebas de entrega y analytics usan proveedores simulados, sin mensajes reales.
 
-`tests/motion-startup.browser.mjs` comprueba que la rotación y las ocho entradas de títulos se ejecuten realmente, además del centrado sin JavaScript. Para comprobar ambos motores, definir `TEST_BROWSERS=chromium,firefox` y disponer del Firefox de Playwright (`node node_modules/playwright-core/cli.js install firefox`); `FIREFOX_EXECUTABLE` permite indicar un ejecutable de prueba alternativo. La suite general lo ejecuta en Chrome por defecto.
+`tests/motion-startup.browser.mjs` comprueba el título fijo de portada y las entradas animadas de los títulos de sección. Para comprobar ambos motores, definir `TEST_BROWSERS=chromium,firefox` y disponer del Firefox de Playwright (`node node_modules/playwright-core/cli.js install firefox`). `FIREFOX_EXECUTABLE` permite indicar un ejecutable de prueba alternativo. La suite general usa Chrome por defecto.
 
 Ejecutar `tests/build-config.mjs` antes de las pruebas de navegador: reconstruye y reemplaza `dist/` varias veces. No ejecutar builds en paralelo ni mientras el navegador está leyendo ese directorio.
 
