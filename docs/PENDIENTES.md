@@ -24,7 +24,7 @@
 
 ## Piloto de captación
 
-- Dirigir el tráfico de empresas de servicios a `/desarrollo-web`. Un enlace de campaña puede identificar su origen con `utm_source` y `utm_campaign`. Usar el caso de Más Servicios como ejemplo de actualización por el propio equipo.
+- Dirigir el tráfico de empresas de servicios a `/desarrollo-web`. Un enlace de campaña puede identificar su origen con `utm_source` y `utm_campaign`. Usar el caso de Travel Days como ejemplo de un sitio que organiza la oferta y facilita consultas.
 - En GA4 revisar `whatsapp_click` y `email_click` por página, servicio, ubicación del enlace y campaña, cuando haya consentimiento. En Search Console revisar consultas e impresiones de `/desarrollo-web`.
 - En REAC LEADS registrar las conversaciones recibidas, su origen si se conoce, si encajan con el servicio, si se envió propuesta y si cerraron. Comparar semanalmente estas etapas para decidir qué canal o página ajustar.
 

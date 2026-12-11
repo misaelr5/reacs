@@ -20,7 +20,7 @@ try {
   assert.equal(await page.locator('#hero-sec [data-dock]').count(), 0);
   assert.equal(await page.locator('.home-footer [data-dock] .p-dock__item').count(), 3);
   assert.equal(await page.locator('.p-hero__avatars').count(), 0);
-  assert.equal(await page.locator('.p-hero__proof').getAttribute('href'), '/proyectos/mas-servicios');
+  assert.equal(await page.locator('.p-hero__proof').getAttribute('href'), '/proyectos/travel-days');
   for (const button of await page.locator('.p-hero__btn').all()) {
     assert.equal(await button.evaluate(node => getComputedStyle(node).textDecorationLine), 'none');
   }
@@ -63,7 +63,7 @@ try {
   assert.equal(await staticPage.locator('.p-hero__title').innerText(), headline);
   assert.equal(await staticPage.locator('[data-hero-motion]').count(), 0);
   assert.equal(await staticPage.locator('.p-hero__avatars').count(), 0);
-  assert.equal(await staticPage.locator('.p-hero__proof').getAttribute('href'), '/proyectos/mas-servicios');
+  assert.equal(await staticPage.locator('.p-hero__proof').getAttribute('href'), '/proyectos/travel-days');
   await noJS.close();
   const touch = await browser.newContext({isMobile:true,hasTouch:true,viewport:{width:390,height:844}});
   await touch.addInitScript(() => {
