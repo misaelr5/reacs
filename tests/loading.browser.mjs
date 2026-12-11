@@ -16,7 +16,12 @@ try {
     const fields=[];
     page.on('pageerror',error=>errors.push(error.message));
     page.on('request',request=>{if(/\/loader-field[.-]/.test(request.url()))fields.push(request.url());});
-    await page.goto(base+'/servicios');
+    for (const path of ['/', '/desarrollo-web', '/contacto']) {
+      await page.goto(base + path, {waitUntil:'domcontentloaded'});
+      assert.equal(await page.locator('html[data-intro]').count(), 0, path);
+      assert.equal(await page.locator('h1').evaluate(node=>getComputedStyle(node).opacity),'1',path);
+    }
+    await page.goto(base+'/proyectos');
     if(mode==='mobile')assert.equal(await page.evaluate(()=>performance.getEntriesByType('resource').some(r=>/\/js\/loader\./.test(r.name))),false,'mobile fetched decorative loader');
     await page.waitForFunction(()=>!document.documentElement.hasAttribute('data-intro'),null,{timeout:18000});
     await page.waitForFunction(()=>{
@@ -24,7 +29,7 @@ try {
       return title&&Number(getComputedStyle(title).opacity)===1&&[...title.children].every(node=>Number(getComputedStyle(node).opacity)===1);
     });
     assert.equal(await page.locator('.rl').count(),0,mode+': loader remains');
-    assert.equal(await page.locator('h1').textContent(),'Servicios para conectar tu ecosistema digital');
+    assert.match(await page.locator('h1').innerText(), /Proyectos con una historia que contar/);
     const firstFields=fields.length;
     await page.reload();
     assert.equal(await page.locator('html[data-intro]').count(),0,mode+': intro repeats');

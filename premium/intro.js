@@ -8,9 +8,10 @@
   'use strict';
   const root = document.documentElement;
   try {
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    // Every page: intro.css holds the content-page hero at its entrance pre-state until arrival.js
-    // (deferred, outside the render-blocking chain) takes it over.
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches ||
+        !matchMedia('(min-width: 761px) and (pointer: fine)').matches ||
+        navigator.connection?.saveData) return;
+    // The portfolio hero stays in its CSS pre-state until arrival.js takes over.
     root.classList.add('reac-arrive');
     if (sessionStorage.getItem('reac_intro_seen')) return;
     sessionStorage.setItem('reac_intro_seen', '1');
@@ -26,7 +27,7 @@
   root.setAttribute('data-intro', '');
   // The full loader (and its WebGL chunk) is fetched only now, on the visit that shows the veil.
   const loader = document.currentScript?.dataset.loader;
-  if (loader && matchMedia('(min-width: 761px) and (pointer: fine)').matches && !navigator.connection?.saveData) {
+  if (loader) {
     const script = document.createElement('script');
     script.type = 'module';
     script.src = loader;

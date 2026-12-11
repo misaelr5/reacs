@@ -78,18 +78,17 @@ function prepare(html, meta) {
   // One final type layer for both the homepage and generated pages.
   for (const link of all(head, n => n.tagName === 'link' && attr(n, 'href') === '/premium/typography.css')) remove(link);
   append(head, '<link rel="stylesheet" href="/premium/typography.css">');
-  // Loading motion on every page: intro.js paints the veil and the hero pre-state before first paint.
-  // The plugins, arrival.js and the loader module go last, so none of them joins the render-blocking
-  // chain that ends at reac-ui.js; the veil and the CSS pre-state cover the wait.
+  const portfolioIntro = meta.path === '/proyectos';
   for (const n of all(head, n => ['/premium/intro.js', '/premium/loader.js', '/premium/arrival.js', '/premium/reveal.js', '/DrawSVGPlugin.min.js', ...loadingPlugins].includes(attr(n, 'src')) || ['/premium/intro.css', '/premium/loader.css'].includes(attr(n, 'href')))) remove(n);
-  // Deferred but render-blocking: it still runs before the first paint, without stalling the parser.
-  const intro = parseFragment('<script defer blocking="render" src="/premium/intro.js"></script>').childNodes[0];
-  intro.parentNode = head; head.childNodes.unshift(intro);
-  append(head, '<link rel="stylesheet" href="/premium/intro.css"><link rel="stylesheet" href="/premium/loader.css">');
+  append(head, '<link rel="stylesheet" href="/premium/intro.css">');
+  if (portfolioIntro) {
+    const intro = parseFragment('<script defer blocking="render" src="/premium/intro.js" data-loader="/premium/loader.js"></script>').childNodes[0];
+    intro.parentNode = head; head.childNodes.unshift(intro);
+    append(head, '<link rel="stylesheet" href="/premium/loader.css">');
+  }
   if (!find(head, n => n.tagName === 'script' && attr(n, 'src') === '/gsap.min.js')) append(head, '<script defer src="/gsap.min.js"></script>');
-  // intro.js injects the loader module only on a first visit (data-loader is rewritten to the bundle).
-  setAttr(intro, 'data-loader', '/premium/loader.js');
-  append(head, [...loadingPlugins, '/premium/arrival.js', '/premium/reveal.js'].map(src => `<script defer fetchpriority="low" src="${src}"></script>`).join(''));
+  const motionScripts = portfolioIntro ? [...loadingPlugins, '/premium/arrival.js'] : loadingPlugins.slice(0, -1);
+  append(head, [...motionScripts, '/premium/reveal.js'].map(src => `<script defer fetchpriority="low" src="${src}"></script>`).join(''));
   const robots = meta.noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large';
   const socialTitle = meta.socialTitle || meta.title;
   const socialDescription = meta.socialDescription || meta.description;
@@ -259,7 +258,7 @@ for(const [i,resource] of resources.entries()) {
   if (!pill || !instruction) throw new Error('Missing resource CTA: ' + resource);
   const actionLink = `<a class="cta-pill" style="margin-top:0" data-cta="resource_contact" data-service="${e(service)}" data-placement="resource_${e(resource)}" href="${e(whatsappLink('Hola, Reac Studio. ' + inquiry))}" target="_blank" rel="noopener noreferrer">${e(action)} <span aria-hidden="true">↗</span></a>`;
   replaceNode(pill, parseFragment(actionLink).childNodes);
-  instruction.childNodes.forEach(remove);
+  instruction.childNodes = [];
   append(instruction, e(prompt));
   append(body,`<nav class="resource-web-links" aria-label="Más recursos"><a href="/recursos">Todos los recursos</a><a href="/${relatedService.slug}">${e(relatedService.name)}</a><a href="/recursos/auditoria-${resource}.pdf" download>Descargar PDF</a><a href="/contacto">Consultar a Reac Studio</a></nav>`);
   prepare(serialize(doc),{path,file:path,title:resourceSeo[resource].title,description:resourceSeo[resource].description,label:'Auditoría de '+resourceNames[i],parent:{name:'Recursos',path:'/recursos'}});

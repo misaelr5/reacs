@@ -1,4 +1,4 @@
-// Reac premium — arrival motion on every page. Content-page heroes assemble once the intro veil opens,
+// Reac premium — portfolio arrival motion. The hero assembles once the intro veil opens,
 // and lazy images develop like a progressive scan when they finish loading. It loads after the
 // render-blocking reac-ui.js; intro.css holds the hero's pre-state until it takes over. Without GSAP
 // or with reduced motion nothing is animated.
@@ -87,7 +87,7 @@
     }
   }
 
-  hero();
+  if (root.classList.contains('reac-arrive')) hero();
   develop();
   reduced.addEventListener('change', () => {
     if (!reduced.matches) return;
