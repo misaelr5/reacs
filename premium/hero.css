@@ -27,7 +27,7 @@
   text-shadow: 0 0 20px rgba(126,139,255,.4);
 }
 .p-hero__lead { margin: 20px auto 0; max-width: 34rem; }
-.p-hero .hero-sub { margin: 0; font-size: clamp(1rem, 1.3vw, 1.125rem); line-height: 1.55; color: var(--p-silver-hi); font-weight: 400; text-wrap: pretty; }
+.p-hero .hero-sub { margin: 0; font-size: clamp(1rem, 1.3vw, 1.125rem); line-height: 1.55; color: var(--p-silver-hi); font-weight: 400; text-wrap: pretty; animation: none; }
 .p-hero__cta { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 12px; margin: 24px auto 0; }
 .p-hero .p-hero__btn { min-height: 48px; padding-inline: 1.6rem; font-weight: 700; border-radius: 999px; text-decoration: none !important; }
 .p-hero .p-hero__btn.p-btn--ghost { background: transparent; border-color: rgba(242,244,248,.24); font-weight: 500; }
@@ -209,6 +209,10 @@
 }
 @media (max-width: 359px) {
   .p-hero__cta > .p-hero__btn { width: 100%; }
+}
+@media (max-width: 360px) and (max-height: 640px) {
+  #hero-sec.p-hero[data-screen-label] { padding-top: 30px !important; }
+  .p-hero__inner { padding-top: 64px; }
 }
 
 /* ============ SERVICIOS ============ */

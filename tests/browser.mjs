@@ -71,6 +71,18 @@ try{
   await touchContext.route('https://wa.me/**',route=>route.fulfill({status:200,contentType:'text/html',body:'WhatsApp destination intercepted for test'}));
   const touchPage=await touchContext.newPage();await touchPage.goto(base+'/');
   assert.equal(await touchPage.locator('.mobile-sticky-cta').isVisible(),false);
+  await touchPage.setViewportSize({width:320,height:568});
+  for (const [path, selector] of [['/','.p-hero__btn'], ['/desarrollo-web','.page-hero .page-cta'], ['/landing-pages','.page-hero .page-cta'], ['/sistemas-crm','.page-hero .page-cta'], ['/contacto','.page-hero .page-cta']]) {
+    await touchPage.goto(base+path);
+    await touchPage.locator('#reac-consent').waitFor();
+    const uncovered=await touchPage.locator(selector).first().evaluate(node=>{
+      const {left,right,top,bottom}=node.getBoundingClientRect();
+      return [top+4,bottom-4].every(y=>node.contains(document.elementFromPoint((left+right)/2,y)));
+    });
+    assert.ok(uncovered,path+': primary action must remain tappable with the privacy notice open');
+  }
+  await touchPage.setViewportSize({width:390,height:844});
+  await touchPage.goto(base+'/');
   await touchPage.locator('[data-consent="denied"]').click();
   assert.equal(await touchPage.locator('.mobile-sticky-cta').isVisible(),true);
   const popupPromise=touchPage.waitForEvent('popup');await touchPage.locator('.mobile-sticky-cta').tap();

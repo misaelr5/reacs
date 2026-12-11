@@ -28,8 +28,7 @@ try {
   assert.equal(await atmosphere.getAttribute('aria-hidden'), 'true');
   assert.equal(await atmosphere.evaluate(node => node.style.getPropertyValue('--hero-p')), '0.000');
   await page.evaluate(() => scrollTo({top:innerHeight / 2,behavior:'instant'}));
-  await page.waitForTimeout(100);
-  assert.ok(Number(await atmosphere.evaluate(node => node.style.getPropertyValue('--hero-p'))) > 0, 'Atmosphere follows scroll');
+  await page.waitForFunction(() => Number(document.querySelector('[data-hero-atmosphere]').style.getPropertyValue('--hero-p')) > 0);
   for (let i = 0; i < 4; i++) {
     await page.evaluate(() => scrollTo({top:document.documentElement.scrollHeight,behavior:'instant'}));
     await page.waitForTimeout(300);
