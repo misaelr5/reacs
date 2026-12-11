@@ -2,6 +2,7 @@
 const projectCases = [
   {
     slug: 'remediacion-malware-wordpress', name: 'Remediación de malware en WordPress', category: 'Investigación y seguridad', type: 'Cliente confidencial',
+    contact: ['ciberseguridad', 'Necesito recuperar mi WordPress', 'Tengo un sitio WordPress comprometido y quiero consultar por la recuperación.'],
     tags: ['Ciberseguridad', 'Limpieza de malware', 'Hardening'],
     headline: 'Investigar el compromiso. Recuperar el sitio.',
     summary: 'Análisis de un WordPress comprometido, eliminación del código malicioso identificado y medidas de hardening.',
@@ -16,6 +17,7 @@ const projectCases = [
   },
   {
     slug: 'travel-days', name: 'Travel Days', category: 'Turismo y viajes de egresados', type: 'Cliente',
+    contact: ['desarrollo-web', 'Quiero una web para mostrar mis viajes', 'Vi el caso Travel Days y quiero presentar mis destinos y recibir consultas desde mi web.'],
     tags: ['Desarrollo web', 'Catálogo de destinos', 'Consultas por WhatsApp'],
     headline: 'Una nueva forma de presentar cada viaje.',
     summary: 'Un sitio a medida que reúne destinos, viajes de egresados y consultas por WhatsApp.',
@@ -29,6 +31,7 @@ const projectCases = [
   },
   {
     slug: 'comunidad-cristiana-villa-sarmiento', name: 'Comunidad Cristiana', category: 'Comunidad e identidad institucional', type: 'Cliente',
+    contact: ['desarrollo-web', 'Quiero una web para mi institución', 'Vi el caso de Comunidad Cristiana y quiero presentar mi institución en una web.'],
     tags: ['Sitio institucional', 'Diseño responsive'],
     headline: 'La comunidad, también cerca en la web.',
     summary: 'Un sitio institucional propio para presentar la comunidad y acercar su información a nuevas personas.',
@@ -42,6 +45,7 @@ const projectCases = [
   },
   {
     slug: 'mas-servicios', name: 'Más Servicios', category: 'Servicios y autogestión', type: 'Cliente',
+    contact: ['desarrollo-web', 'Quiero una web que pueda actualizar', 'Vi el caso Más Servicios y quiero consultar por una web que mi equipo pueda actualizar.'],
     headline: 'Una web que el equipo puede actualizar.',
     summary: 'Servicios, sucursales y vías de contacto en un sitio WordPress autogestionable.',
     image: 'mockup-mas-servicios', width: 1440, height: 810,
@@ -54,6 +58,7 @@ const projectCases = [
   },
   {
     slug: 'portfolio-de-misael-ledesma', name: 'Portfolio de Misael Ledesma', category: 'Presentación profesional', type: 'Proyecto propio',
+    contact: ['desarrollo-web', 'Quiero un portfolio profesional', 'Quiero consultar por un portfolio para mostrar mis proyectos.'],
     headline: 'Perfil, proyectos y contacto en un solo lugar.',
     summary: 'Un portfolio personal para presentar el trabajo de Misael como desarrollador web full-stack.',
     imageFile: 'portfolio-misael-ledesma.webp', width: 1672, height: 941, url: 'https://misaelr5.vercel.app/',
@@ -66,6 +71,7 @@ const projectCases = [
 
 const crm = {
   slug: 'crm-reac-studio', name: 'REAC LEADS', category: 'CRM de prospección y gestión comercial', type: 'Proyecto propio',
+  contact: ['sistemas-crm', 'Quiero ordenar mis seguimientos', 'Vi REAC LEADS y quiero organizar prospectos y seguimientos en mi negocio.'],
   tags: ['Sistema a medida', 'CRM', 'Cobros y seguimientos'],
   headline: 'Clientes, cobros y prospección en un mismo sistema.',
   summary: 'CRM personalizado para la gestión comercial de Reac Studio.',

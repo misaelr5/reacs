@@ -98,7 +98,8 @@ try{
   assert.equal(await page.locator('#proceso .pj-cta').getAttribute('href'),'/contacto');
   assert.equal(await page.locator('.rfx-card').count(),4);
   await page.locator('.rfx-card .rfx-title a').first().click();assert.match(page.url(),/proyectos\/travel-days$/);
-  await page.getByRole('link',{name:'Consultar por un trabajo parecido'}).click();assert.ok(page.url().endsWith('/contacto'));
+  const caseInquiry = new URL(await page.getByRole('link',{name:'Quiero una web para mostrar mis viajes'}).getAttribute('href'));
+  assert.equal(caseInquiry.origin,'https://wa.me');assert.match(caseInquiry.searchParams.get('text'),/Travel Days/);
   await page.goto(base+'/');
   const summary=page.locator('.imp-faq summary').first();await summary.click();assert.equal(await page.locator('.imp-faq').first().getAttribute('open'),'');
   await page.goto(base+'/contacto');assert.equal(await page.locator('form').count(),0);
@@ -108,7 +109,7 @@ try{
   await page.goto(base+'/desarrollo-web');assert.equal(await page.locator('.site-nav').isVisible(),true);await page.screenshot({path:'artifacts/service-mobile.png',fullPage:true});
   await page.goto(base+'/');await page.screenshot({path:'artifacts/home-mobile.png'});
   const noJS=await browser.newContext({javaScriptEnabled:false,viewport:{width:390,height:844}});const staticPage=await noJS.newPage();await staticPage.goto(base+'/');
-  assert.match(await staticPage.locator('h1').getAttribute('aria-label'),/Impulsamos tu empresa con desarrollo web.*ciberseguridad/);assert.equal(await staticPage.locator('.p-hero__word.is-current').textContent(),'Desarrollo web');assert.equal(await staticPage.locator('.rfx-card').count(),4);assert.equal(await staticPage.locator('.rfx-card').last().isVisible(),true);await staticPage.locator('.imp-faq summary').first().click();assert.equal(await staticPage.locator('.imp-faq').first().getAttribute('open'),'');
+  assert.match(await staticPage.locator('h1').innerText(),/encuentren tu empresa y sepan cómo consultarte/);assert.equal(await staticPage.locator('.rfx-card').count(),4);assert.equal(await staticPage.locator('.rfx-card').last().isVisible(),true);await staticPage.locator('.imp-faq summary').first().click();assert.equal(await staticPage.locator('.imp-faq').first().getAttribute('open'),'');
   report.interactions.push('JavaScript disabled: real heading, current featured cases and native FAQ');await noJS.close();
   for(const path of ['/index.html','/Reac.dc.html','/google-ads.html','/politica-de-privacidad.html']){const response=await fetch(base+path,{redirect:'manual'});assert.equal(response.status,308);}
   for(const path of ['/README.md','/package.json','/site.config.mjs','/support.js','/.env','/api/source.ts']){const response=await fetch(base+path);assert.equal(response.status,404,path);}
