@@ -9,7 +9,7 @@ import { cases } from '../content/cases.mjs';
 import * as esbuild from 'esbuild';
 import { minifyCss } from './minify.mjs';
 import { caseCard, caseDetail, caseFeatured, caseIndex } from './case-views.mjs';
-import { parse, parseFragment, serialize, serializeOuter, attr, setAttr, find, all, hasClass, textContent, remove, append, escape as e } from './html.mjs';
+import { parse, parseFragment, serialize, serializeOuter, attr, setAttr, find, all, hasClass, textContent, remove, append, replaceNode, escape as e } from './html.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const output = resolve(root, 'dist');
@@ -26,10 +26,10 @@ const strip = value => value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').to
 const resources = ['sitio-web', 'meta-ads', 'google-ads', 'negocio-digital'];
 const resourceNames = ['sitio web', 'Meta Ads', 'Google Ads', 'negocio digital'];
 const resourceSeo = {
-  'sitio-web': { title: 'Auditoría de sitio web: checklist gratuita | Reac Studio', description: 'Checklist gratuita de Reac Studio para detectar problemas de conversión, contacto, velocidad y confianza en tu sitio web antes de hacer cambios.' },
-  'meta-ads': { title: 'Auditoría de Meta Ads: checklist gratuita | Reac Studio', description: 'Checklist gratuita para revisar campañas de Meta Ads, públicos, anuncios, medición y presupuesto antes de aumentar la inversión.' },
-  'google-ads': { title: 'Auditoría de Google Ads: checklist gratuita | Reac Studio', description: 'Checklist gratuita de Reac Studio para revisar campañas de Google Ads, palabras clave, anuncios, conversiones y presupuesto antes de invertir.' },
-  'negocio-digital': { title: 'Auditoría de negocio digital: checklist | Reac Studio', description: 'Checklist gratuita para revisar marketing, web, procesos, medición y captación de clientes en tu negocio digital antes de priorizar cambios.' }
+  'sitio-web': { title: 'Auditoría de sitio web: checklist gratuita | Reac Studio', description: 'Checklist gratuita de Reac Studio para detectar problemas de conversión, contacto, velocidad y confianza en tu sitio web antes de hacer cambios.', service: 'desarrollo-web', action: 'Enviar mi web por WhatsApp', inquiry: 'Hice la auditoría de sitio web. Mi URL es: ', prompt: 'Mandanos la URL y contanos qué querés que hagan las personas cuando llegan a tu web.' },
+  'meta-ads': { title: 'Auditoría de Meta Ads: checklist gratuita | Reac Studio', description: 'Checklist gratuita para revisar campañas de Meta Ads, públicos, anuncios, medición y presupuesto antes de aumentar la inversión.', service: 'meta-ads', action: 'Consultar por mis campañas en Meta', inquiry: 'Hice la auditoría de Meta Ads. Mi campaña busca: ', prompt: 'Contanos qué ofrecés y qué resultado buscás con tu campaña en Instagram o Facebook.' },
+  'google-ads': { title: 'Auditoría de Google Ads: checklist gratuita | Reac Studio', description: 'Checklist gratuita de Reac Studio para revisar campañas de Google Ads, palabras clave, anuncios, conversiones y presupuesto antes de invertir.', service: 'google-ads', action: 'Consultar por mis campañas en Google', inquiry: 'Hice la auditoría de Google Ads. Mi campaña busca: ', prompt: 'Compartinos qué servicio anunciás y qué tipo de consulta querés recibir.' },
+  'negocio-digital': { title: 'Auditoría de negocio digital: checklist | Reac Studio', description: 'Checklist gratuita para revisar marketing, web, procesos, medición y captación de clientes en tu negocio digital antes de priorizar cambios.', service: 'automatizacion-ia', action: 'Contar qué quiero mejorar', inquiry: 'Hice la auditoría de negocio digital. Lo primero que necesito resolver es: ', prompt: 'Contanos qué tarea o parte del negocio te gustaría ordenar primero.' }
 };
 const generated = [];
 const orgId = url('/#organization');
@@ -251,7 +251,16 @@ for(const [i,resource] of resources.entries()) {
   const breadcrumb = parseFragment(`<nav class="breadcrumbs resource-web-links" aria-label="Ruta de navegación"><a href="/">Inicio</a><span aria-hidden="true">/</span><a href="/recursos">Recursos</a><span aria-hidden="true">/</span><span aria-current="page">Auditoría de ${resourceNames[i]}</span></nav>`).childNodes[0];
   breadcrumb.parentNode=main;main.childNodes.unshift(breadcrumb);
   const body=find(doc,n=>n.tagName==='body');
-  const relatedService = services.find(service => service.slug === ['desarrollo-web','meta-ads','google-ads','automatizacion-ia'][i]);
+  const { service, action, inquiry, prompt } = resourceSeo[resource];
+  const relatedService = services.find(item => item.slug === service);
+  const closing = find(main, node => hasClass(node, 'cta-row'));
+  const pill = closing && find(closing, node => hasClass(node, 'cta-pill'));
+  const instruction = find(main, node => hasClass(node, 'cta-sub'));
+  if (!pill || !instruction) throw new Error('Missing resource CTA: ' + resource);
+  const actionLink = `<a class="cta-pill" style="margin-top:0" data-cta="resource_contact" data-service="${e(service)}" data-placement="resource_${e(resource)}" href="${e(whatsappLink('Hola, Reac Studio. ' + inquiry))}" target="_blank" rel="noopener noreferrer">${e(action)} <span aria-hidden="true">↗</span></a>`;
+  replaceNode(pill, parseFragment(actionLink).childNodes);
+  instruction.childNodes.forEach(remove);
+  append(instruction, e(prompt));
   append(body,`<nav class="resource-web-links" aria-label="Más recursos"><a href="/recursos">Todos los recursos</a><a href="/${relatedService.slug}">${e(relatedService.name)}</a><a href="/recursos/auditoria-${resource}.pdf" download>Descargar PDF</a><a href="/contacto">Consultar a Reac Studio</a></nav>`);
   prepare(serialize(doc),{path,file:path,title:resourceSeo[resource].title,description:resourceSeo[resource].description,label:'Auditoría de '+resourceNames[i],parent:{name:'Recursos',path:'/recursos'}});
 }
