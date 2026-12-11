@@ -104,7 +104,7 @@ test('Brand aliases are visible, and images have reserved dimensions and valid r
   const home = docs.get('/');
   const body = textContent(find(home, n => n.tagName === 'body'));
   assert.ok(body.includes('Reac Studio'));
-  assert.match(textContent(find(home, n => hasClass(n, 'hero-sub'))), /Reac Studio.*negocio.*oportunidades/);
+  assert.match(textContent(find(home, n => hasClass(n, 'hero-sub'))), /Mostrá tus servicios.*contactarte/);
   for (const [path, doc] of docs) for (const img of all(doc, n => n.tagName === 'img')) {
     assert.notEqual(attr(img, 'alt'), undefined, path);
     assert.ok(Number(attr(img, 'width')) > 0 && Number(attr(img, 'height')) > 0, path);

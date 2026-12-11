@@ -24,9 +24,7 @@ for(const engine of engines){
     const pendingTitle = (await firstPending.innerText()).replace(/\s+/g, ' ').trim();
     assert.ok(await page.getByRole('heading', { level: 2, name: pendingTitle, exact: true }).count(), 'pending heading missing from accessibility tree');
     assert.ok(await page.locator('.tfx-pending').count()>=6,engine+': headings never armed their entrances');
-    const initial=await page.locator('.p-hero__word.is-current').textContent();
-    await page.waitForFunction(text=>document.querySelector('.p-hero__word.is-current')?.textContent!==text,initial,{timeout:10000});
-    await page.waitForFunction(()=>document.querySelectorAll('.p-hero__word.is-current').length===1);
+    assert.match(await page.locator('.p-hero__title').innerText(), /encuentren tu empresa/);
     for(const title of await page.locator('[data-title-fx]').all()){
       const effect=await title.getAttribute('data-title-fx');
       const markup=await title.innerHTML();
@@ -39,20 +37,6 @@ for(const engine of engines){
     }
     assert.deepEqual(errors,[],engine);
     await context.close();
-    // CSS must center the visible phrase even if scripts are disabled or fail to load.
-    const fallback=await browser.newContext({javaScriptEnabled:false});
-    const staticPage=await fallback.newPage();
-    for(const width of [390,1440,1885]){
-      await staticPage.setViewportSize({width,height:1000});await staticPage.goto(base);
-      await staticPage.waitForLoadState('networkidle');
-      const offset=await staticPage.evaluate(()=>{
-        const root=document.querySelector('[data-hero-words]'),range=document.createRange();
-        range.selectNodeContents(root.querySelector('.is-current'));
-        return (root.previousElementSibling.getBoundingClientRect().left+range.getBoundingClientRect().right)/2-innerWidth/2;
-      });
-      assert.ok(Math.abs(offset)<8,`${engine}: fallback off center by ${offset}px at ${width}`);
-    }
-    await fallback.close();
-    console.log(`${engine}: hero rotates; all 8 section-title entrances execute; no-JS phrase centered at 3 widths.`);
+    console.log(`${engine}: static hero and section-title entrances verified.`);
   } finally {await browser.close();}
 }

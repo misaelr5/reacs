@@ -18,69 +18,28 @@
 .p-hero__inner { position: relative; z-index: 2; flex: 1; display: flex; align-items: center; justify-content: center; padding-block: clamp(100px, 13vh, 156px) 56px; }
 .p-hero__copy { width: 100%; max-width: 1080px; text-align: center; }
 .p-hero__title {
-  /* typography of the previous reacstudio.com hero title: Satoshi bold, tight tracking */
-  margin: 0; font-weight: 700; color: var(--p-ink);
-  font-size: clamp(1.25rem, 5.4vw, 5.4rem);
-  line-height: 1.02; letter-spacing: -.035em;
+  max-width: 20ch; margin: 0 auto; color: var(--p-ink); font-weight: 700;
+  font-size: clamp(2.4rem, 5.5vw, 5rem); line-height: 1.04; letter-spacing: -.04em;
+  text-wrap: balance;
 }
-.p-hero__line { display: block; overflow: hidden; padding-bottom: .03em; white-space: nowrap; }
-.p-hero__line > span { display: inline-block; will-change: transform; }
-/* letter-by-letter entrance (hero.js): letters drop from above, so the mask opens while it runs */
-.p-hero__title.is-split .p-hero__line { overflow: visible; }
-.p-hero__cword { display: inline-block; white-space: nowrap; }
-.p-hero__char { display: inline-block; }
-.p-hero__lead { margin: 24px auto 0; max-width: 35rem; }
-.p-hero .hero-sub { margin: 0; font-size: clamp(1rem, 1.3vw, 1.125rem); line-height: 1.65; color: var(--p-silver-hi); font-weight: 400; text-wrap: pretty; }
-
-.p-hero__cta { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; max-width: 540px; margin: 30px auto 0; }
-.p-hero .p-hero__btn { min-height: 52px; padding-inline: 1.6rem; font-weight: 700; border-radius: 999px; text-decoration: none !important; }
+.p-hero__title em {
+  color: #b8bdff; font-family: var(--p-font-accent); font-weight: 400;
+  text-shadow: 0 0 20px rgba(126,139,255,.4);
+}
+.p-hero__lead { margin: 20px auto 0; max-width: 34rem; }
+.p-hero .hero-sub { margin: 0; font-size: clamp(1rem, 1.3vw, 1.125rem); line-height: 1.55; color: var(--p-silver-hi); font-weight: 400; text-wrap: pretty; }
+.p-hero__cta { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 12px; margin: 24px auto 0; }
+.p-hero .p-hero__btn { min-height: 48px; padding-inline: 1.6rem; font-weight: 700; border-radius: 999px; text-decoration: none !important; }
 .p-hero .p-hero__btn.p-btn--ghost { background: transparent; border-color: rgba(242,244,248,.24); font-weight: 500; }
-
-/* Width follows the current phrase; the fixed line height prevents vertical jumps. */
-.p-hero__service-line { display: flex; align-items: baseline; justify-content: center; gap: .12em; margin-top: .06em; font-size: 1em; }
-.p-hero__words {
-  display: inline-grid; grid-template-columns: minmax(0, 1fr); overflow: hidden; min-width: 0; box-sizing: content-box;
-  color: #B8BDFF; text-shadow: 0 0 7px rgba(126,139,255,.55); filter: drop-shadow(0 0 12px rgba(76,89,255,.4)); font-family: var(--p-font-accent);
-  font-style: italic; font-weight: 400; font-size: 1em;
-  line-height: 1.24; height: 1.24em; letter-spacing: -.045em; padding: .06em .08em .1em; text-transform: none;
-  background: transparent; border: 0;
-  border-radius: 0;
+.p-hero__diagnostic { margin: 10px auto 0; color: var(--p-silver-hi); font-size: .875rem; text-wrap: balance; }
+.p-hero__proof {
+  display: inline-grid; justify-items: center; gap: 4px; max-width: 33rem;
+  margin: 20px auto 0; padding: 12px 18px; border: 1px solid var(--p-line-strong); border-radius: 12px;
+  background: rgba(0,0,0,.56); color: var(--p-silver-hi); font-size: .875rem; text-decoration: none; text-wrap: pretty;
 }
-.p-hero__word { position: relative; grid-area: 1 / 1; width: max-content; white-space: nowrap; visibility: hidden; text-align: left; }
-/* Hidden phrases remain measurable by JS without reserving the longest phrase's width in the fallback. */
-.p-hero__word:not(.is-current) { position: absolute; inset: 0 auto auto 0; }
-.p-hero__word.is-current { visibility: visible; }
-/* A narrow reflection crosses the letter shapes once per phrase. */
-.p-hero__word::after {
-  content: attr(data-glint) / "";
-  position: absolute; inset: 0; pointer-events: none; white-space: nowrap;
-  color: transparent; text-shadow: none; opacity: 0;
-  background: linear-gradient(110deg, transparent 40%, rgba(180,220,255,.25) 46%, #fff 50%, #d9eeff 52%, transparent 59%);
-  background-size: 280% 100%; background-position: 100% 0;
-  background-clip: text; -webkit-background-clip: text;
-  filter: drop-shadow(0 0 3px #c8e2ff);
-}
-@media (prefers-reduced-motion: no-preference) {
-  .p-hero__word.is-current::after { animation: hero-sun-glint 2.1s .6s ease-in-out both; }
-}
-@keyframes hero-sun-glint {
-  0% { background-position: 100% 0; opacity: 0; }
-  12% { opacity: 1; }
-  85% { opacity: 1; }
-  100% { background-position: 0% 0; opacity: 0; }
-}
-
-.p-hero__cta { align-items: center; }
-/* Decorative brand motif: no portraits or numerical review score. */
-.p-hero__cta .p-hero__proof { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; flex-basis: 100%; gap: 12px; margin-top: 8px; padding-block: 8px; color: var(--p-silver-hi); font-size: .875rem; text-decoration: none; }
-.p-hero__proof-stars { display: inline-flex; gap: 5px; align-items: center; color: var(--p-star-gold); }
-.p-hero__proof-stars svg { display: block; width: 13px; height: 13px; fill: currentColor; }
-.p-hero__proof-stars svg:nth-child(2) { width: 17px; height: 17px; }
-.p-hero__proof-copy { display: grid; gap: 5px; text-align: left; }
-.p-hero__proof-note { color: var(--p-silver-hi); font-size: .75rem; line-height: 1.4; }
-.p-hero__proof-text { text-decoration: none; text-decoration-color: rgba(255,255,255,.28); text-underline-offset: 4px; }
-.p-hero__proof:hover { color: var(--p-ink); }
-.p-hero__proof:focus-visible { outline: 2px solid var(--p-blue-soft); outline-offset: 4px; border-radius: 6px; }
+.p-hero__proof strong { color: var(--p-ink); font-weight: 700; }
+.p-hero__proof:hover { border-color: #b8bdff; }
+.p-hero__proof:focus-visible { outline: 2px solid #b8bdff; outline-offset: 4px; }
 
 /* Light rises from the lower edges, leaving the headline on a quiet black field.
    hero.js writes --hero-p (0 at the top, 1 once the hero has scrolled away). */
@@ -236,10 +195,10 @@
 }
 @media (max-width: 620px) {
   #hero-sec.p-hero { min-height: 0 !important; padding-bottom: 28px; }
-  .p-hero__title { font-size: clamp(1.25rem, 7.2vw, 2.9rem); letter-spacing: -.035em; }
-  .p-hero__inner { padding-block: 156px 40px; }
-  .p-hero__lead { margin-top: 20px; }
-  .p-hero__cta { gap: 10px; margin-top: 24px; }
+  .p-hero__title { font-size: clamp(2rem, 8.3vw, 3.25rem); }
+  .p-hero__inner { align-items: flex-start; padding-block: 88px 135px; }
+  .p-hero__lead { margin-top: 14px; }
+  .p-hero__cta { gap: 8px; margin-top: 18px; }
   .p-hero .p-hero__btn { justify-content: center; padding-inline: 1.1rem; font-size: .8125rem; }
 
   .p-hero__foot { flex-direction: column; align-items: center; gap: 18px; }
