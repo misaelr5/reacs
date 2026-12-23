@@ -96,7 +96,8 @@
       data = fresh; renderProfessionals();
       el('duration').textContent = data.durationMinutes + ' minutos';
       el('mode').textContent = data.mode === 'mock' ? 'TEST MODE · SIMULACIÓN LOCAL' : 'TEST MODE · GOOGLE REAL'; el('mode').hidden = false;
-      el('zone').textContent = 'Horarios de Córdoba, Argentina · ' + data.timezone;
+      const offset = new Intl.DateTimeFormat('en-US', { timeZone: data.timezone, timeZoneName: 'shortOffset' }).formatToParts(new Date()).find(part => part.type === 'timeZoneName')?.value;
+      el('zone').textContent = 'Hora de Córdoba, Argentina' + (offset ? ' (' + offset + ')' : '');
       const select = form.elements.service; const previousService = select.value; select.replaceChildren(new Option('Elegí una opción', '')); data.services.forEach(service => select.add(new Option(service, service))); if (data.services.includes(previousService)) select.value = previousService;
       if (!data.slots.length) { el('status').textContent = 'No hay horarios disponibles por ahora. Podés contactarnos o volver a consultar.'; el('retry').hidden = false; return; }
       month = data.slots[0].date.slice(0, 7); renderCalendar(); renderTimes(); el('picker').hidden = !selectedProfessional; motion.reveal(selectedProfessional ? el('picker') : el('professionals')); el('status').textContent = selectedProfessional ? 'Elegí tu día y horario. Horarios de Córdoba.' : 'Elegí con quién querés hablar para continuar.';
